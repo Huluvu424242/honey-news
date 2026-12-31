@@ -1,0 +1,19 @@
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid white;
+  border-radius: 2rem;
+  background: #363636;
+  color: white;
+  font: inherit;
+}
+
+@media (min-width: 769px) {
+  .back-to-top {
+    display: none;
+  }
+}

@@ -1,10 +1,23 @@
-import {Component, h, Host} from '@stencil/core';
+import {Component, h, Host, Listen, State} from '@stencil/core';
 
 @Component({
   tag: "honey-news-header",
+  styleUrl: "honey-news-header.css",
   shadow: true
 })
 export class HoneyNewsHeader {
+
+  @State() showBackToTop = false;
+
+  connectedCallback() {
+    this.updateBackToTop();
+  }
+
+  @Listen("scroll", {target: "window", passive: true})
+  @Listen("resize", {target: "window"})
+  updateBackToTop() {
+    this.showBackToTop = window.scrollY > window.innerHeight;
+  }
 
   render() {
     return (
@@ -26,7 +39,11 @@ export class HoneyNewsHeader {
           </div>
         </honey-disclaimer>
 
-
+        {this.showBackToTop && (
+          <button class="back-to-top" type="button" onClick={() => window.scrollTo({top: 0})}>
+            Nach oben
+          </button>
+        )}
       </Host>
     );
   }

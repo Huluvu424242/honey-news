@@ -22,4 +22,21 @@ test.describe("Prüfe Startseite", () => {
     await disclaimerClose.click();
     await disclaimerClose.waitFor({state: 'detached'});
   });
+
+  test("Auf kleinen Bildschirmen zurück zum Seitenanfang", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 730 });
+    await page.addStyleTag({ content: "body { min-height: 300vh; }" });
+    const button = page.getByRole("button", { name: "Nach oben" });
+    await expect(button).toBeHidden();
+
+    await page.evaluate(() => window.scrollTo(0, window.innerHeight + 100));
+    await expect(button).toBeVisible();
+    await page.setViewportSize({ width: 1024, height: 730 });
+    await expect(button).toBeHidden();
+
+    await page.setViewportSize({ width: 390, height: 730 });
+    await button.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(button).toBeHidden();
+  });
 });
